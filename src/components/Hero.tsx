@@ -95,7 +95,7 @@ const Hero = () => {
             </div>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 hero-content animate-fade-in">
-              <span className="text-therma">Doğanın Kabli Termal'de</span> Lüks Yaşam Villaları
+              <span className="text-therma">Doğanın Kalbi Termal'de</span> Lüks Yaşam Villaları
             </h1>
             
             <p className="text-lg md:text-xl opacity-90 mb-8 hero-content animate-fade-in">Doğayla iç içe, lüks ve ayrıcalıklı bir yaşam için tasarlanan 44 özel villadan oluşan Therma Prime ile tanışın.</p>
@@ -142,7 +142,7 @@ const Hero = () => {
           </div>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 hero-content animate-fade-in">
-            <span className="text-therma">Doğanın Kabli Termal'de</span> Lüks Yaşam Villaları
+            <span className="text-therma">Doğanın Kalbi Termal'de</span> Lüks Yaşam Villaları
           </h1>
           
           <p className="text-lg md:text-xl opacity-90 mb-8 hero-content animate-fade-in">Doğayla iç içe, lüks ve ayrıcalıklı bir yaşam için tasarlanan 44 özel villadan oluşan Therma Prime ile tanışın.</p>
