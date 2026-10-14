@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import SEO from '@/components/common/SEO';
 import Navbar from '@/components/Navbar';
 import GalleryHero from '@/components/gallery-page/GalleryHero';
 import GalleryFilter from '@/components/gallery-page/GalleryFilter';
@@ -85,6 +86,12 @@ const GalleryPage = () => {
 
   return (
     <div className="min-h-screen" ref={galleryRef}>
+      <SEO 
+        title="Galeri | Therma Prime Yalova Termal Villa Fotoğrafları"
+        description="Therma Prime lüks villa projesinin iç mekan, dış cephe, havuz ve doğa manzaralı görsellerini keşfedin."
+        canonical="https://thermaprime.com.tr/galeri"
+        keywords="Therma Prime galeri, Yalova villa fotoğrafları, termal villa iç mekan, lüks villa görselleri"
+      />
       <Navbar />
       <GalleryHero />
       

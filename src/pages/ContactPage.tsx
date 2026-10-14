@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import PageHeader from '../components/common/PageHeader';
+import SEO from '../components/common/SEO';
 import { toast } from 'sonner';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 import { sendContactEmail } from '@/services/emailService';
@@ -46,6 +47,12 @@ const ContactPage = () => {
     }
   };
   return <>
+      <SEO 
+        title="İletişim & Satış Ofisi | Therma Prime Yalova Termal"
+        description="Therma Prime satış ofisi ile iletişime geçin. Adres, telefon, e-posta bilgileri ve satış danışmanlarımıza ulaşmak için formu doldurun."
+        canonical="https://thermaprime.com.tr/iletisim"
+        keywords="Therma Prime iletişim, Yalova villa satış ofisi, Termal konut iletişim, Therma Prime telefon"
+      />
       <Navbar />
       
       <PageHeader pageType="contact" defaultImage="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1200" defaultTitle="Therma Prime ile Bağlantı Kurun" defaultDescription="Sorularınız için bizimle iletişime geçin, size yardımcı olmaktan memnuniyet duyarız." badge="İLETİŞİM" />

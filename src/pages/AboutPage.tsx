@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import PageHeader from '../components/common/PageHeader';
+import SEO from '../components/common/SEO';
+
 const AboutPage = () => {
   useEffect(() => {
     // Scroll to top on page load
@@ -30,6 +32,12 @@ const AboutPage = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
   return <>
+      <SEO 
+        title="Hakkımızda | Therma Prime Yalova Termal Villa Projesi"
+        description="Therma Prime vizyonu, mimari yaklaşımı ve Yalova Termal bölgesinde sunduğumuz ayrıcalıklı lüks villa yaşamı hakkında detaylı bilgi edinin."
+        canonical="https://thermaprime.com.tr/hakkinda"
+        keywords="Therma Prime hakkında, Yalova termal konut, lüks villa projesi vizyon, Yalova termal mimari"
+      />
       <Navbar />
       
       <PageHeader pageType="about" defaultImage="https://images.unsplash.com/photo-1482938289607-e9573fc25ebb?w=1200" defaultTitle="Therma Prime Vizyonu" defaultDescription="Doğayla iç içe, termal suyun şifa dolu etkisiyle, konforlu bir yaşam sunan Therma Prime projesi hakkında detaylı bilgi." badge="Proje Hakkında" />

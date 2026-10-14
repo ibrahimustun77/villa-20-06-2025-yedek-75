@@ -1,5 +1,6 @@
 
 import React, { useEffect } from 'react';
+import SEO from '../components/common/SEO';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import Features from '../components/Features';
@@ -39,6 +40,7 @@ const Index = () => {
   
   return (
     <>
+      <SEO />
       <Navbar />
       <Hero />
       <Features />

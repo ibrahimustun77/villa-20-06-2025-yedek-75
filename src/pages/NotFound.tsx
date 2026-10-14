@@ -5,6 +5,11 @@ const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
+    document.title = "Sayfa Bulunamadı (404) | Therma Prime";
+    const meta = document.querySelector('meta[name="robots"]');
+    if (meta) {
+      meta.setAttribute('content', 'noindex, nofollow');
+    }
     console.error(
       "404 Error: User attempted to access non-existent route:",
       location.pathname

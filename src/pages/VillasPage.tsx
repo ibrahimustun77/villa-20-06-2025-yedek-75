@@ -1,6 +1,7 @@
 
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import SEO from '../components/common/SEO';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import VillaPageHeader from '@/components/villas/VillaPageHeader';
@@ -97,6 +98,12 @@ const VillasPage = () => {
   
   return (
     <>
+      <SEO 
+        title="Lüks Villalar | Therma Prime Yalova Termal Müstakil Villalar"
+        description="Therma Prime'ın 44 özel lüks müstakil villası. Özel havuzlu, geniş bahçeli ve şifalı termal su altyapısına sahip villa tiplerimizi keşfedin."
+        canonical="https://thermaprime.com.tr/villalar"
+        keywords="Yalova lüks villa, Termal satılık villa, Therma Prime villa tipleri, müstakil havuzlu villa, termal villa fiyatları"
+      />
       <Navbar />
       <VillaPageHeader />
       <VillaPageContent 
