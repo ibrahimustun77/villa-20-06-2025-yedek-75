@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useContactSettings } from '@/contexts/ContactSettingsContext';
 // Logo uploaded by user
-const nhtLogo = "/lovable-uploads/fdceb919-f820-437f-bcf9-b7b576a2f18e.png";
+const nhtLogo = "/images/nht-karakoc-logo.webp";
 const Footer = () => {
   const {
     contactSettings
@@ -22,7 +22,7 @@ const Footer = () => {
             {/* NHT Logo */}
             <div className="mb-6 text-center">
               <a href="https://nht.karakocinsaat.com.tr/" target="_blank" rel="noopener noreferrer">
-                <img src={nhtLogo} alt="NHT Karakoç İnşaat" className="h-32 w-auto mx-auto hover:opacity-80 transition-opacity cursor-pointer" />
+                <img src={nhtLogo} alt="NHT Karakoç İnşaat" width={169} height={256} loading="lazy" decoding="async" className="h-32 w-auto mx-auto hover:opacity-80 transition-opacity cursor-pointer" />
               </a>
             </div>
             
@@ -123,12 +123,9 @@ const Footer = () => {
               &copy; {new Date().getFullYear()} Therma Prime. Tüm hakları saklıdır.
             </p>
             <div className="flex space-x-6">
-              <a href="#" className="text-gray-600 text-sm hover:text-therma transition-colors duration-300">
-                Gizlilik Politikası
-              </a>
-              <a href="#" className="text-gray-600 text-sm hover:text-therma transition-colors duration-300">
-                Kullanım Şartları
-              </a>
+              <Link to="/kvkk" className="text-gray-600 text-sm hover:text-therma transition-colors duration-300">
+                KVKK Aydınlatma Metni ve Gizlilik Politikası
+              </Link>
             </div>
           </div>
         </div>

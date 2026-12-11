@@ -15,6 +15,7 @@ import VillasPage from "./pages/VillasPage";
 import GalleryPage from "./pages/GalleryPage";
 import ContactPage from "./pages/ContactPage";
 import AdminPage from "./pages/AdminPage";
+import KvkkPage from "./pages/KvkkPage";
 import NotFound from "./pages/NotFound";
 
 // Create QueryClient outside of component to prevent recreation
@@ -64,6 +65,7 @@ const App = () => {
                   <Route path="/villalar" element={<VillasPage />} />
                   <Route path="/galeri" element={<GalleryPage />} />
                   <Route path="/iletisim" element={<ContactPage />} />
+                  <Route path="/kvkk" element={<KvkkPage />} />
                   <Route path="/admin" element={<AdminPage />} />
                   {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                   <Route path="*" element={<NotFound />} />

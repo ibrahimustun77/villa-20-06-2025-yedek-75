@@ -15,6 +15,7 @@ const Contact = () => {
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [kvkkAccepted, setKvkkAccepted] = useState(false);
   const { contactSettings } = useContactSettings();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -24,6 +25,10 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!kvkkAccepted) {
+      toast.error('Lütfen KVKK Aydınlatma Metni\'ni okuduğunuzu onaylayın.');
+      return;
+    }
     setIsSubmitting(true);
     
     try {
@@ -35,6 +40,7 @@ const Contact = () => {
         phone: '',
         message: '',
       });
+      setKvkkAccepted(false);
     } catch (error) {
       console.error('Error sending contact email:', error);
       toast.error('Mesaj gönderilirken bir hata oluştu. Lütfen tekrar deneyin.');
@@ -214,6 +220,22 @@ const Contact = () => {
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-therma focus:border-transparent"
                     placeholder="Mesajınızı yazın..."
                   ></textarea>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="kvkk"
+                    name="kvkk"
+                    checked={kvkkAccepted}
+                    onChange={(e) => setKvkkAccepted(e.target.checked)}
+                    required
+                    className="mt-1 h-4 w-4 shrink-0 rounded border-gray-300 accent-therma"
+                  />
+                  <label htmlFor="kvkk" className="text-sm text-gray-600">
+                    Kişisel verilerimin talebime yanıt verilmesi amacıyla işlenmesine ilişkin{' '}
+                    <Link to="/kvkk" target="_blank" className="text-therma underline hover:no-underline">KVKK Aydınlatma Metni</Link>'ni okudum.
+                  </label>
                 </div>
                 
                 <button
