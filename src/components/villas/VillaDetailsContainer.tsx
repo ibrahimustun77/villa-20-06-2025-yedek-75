@@ -7,6 +7,9 @@ import { useVillaImages } from './hooks/useVillaImages';
 const VillaDetailsContainer = ({ villaData }) => {
   console.log('=== VillaDetailsContainer Debug ===');
   console.log('VillaDetailsContainer received villaData:', villaData);
+
+  // Hooks must run on every render, before any early return
+  const { selectedVilla, galleryImages, villaCardImages } = useVillaImages(null, villaData?.villas || []);
   
   // If no villa data, show loading
   if (!villaData) {
@@ -48,9 +51,6 @@ const VillaDetailsContainer = ({ villaData }) => {
   // Fix price logic: only show price if it exists and is greater than 0, otherwise show empty
   const price = (firstVilla?.price && firstVilla.price > 0) ? `₺${firstVilla.price.toLocaleString('tr-TR')}` : "";
 
-  console.log('Before useVillaImages - villas:', villas);
-
-  const { selectedVilla, galleryImages, villaCardImages } = useVillaImages(null, villas);
 
   console.log('VillaDetailsContainer - galleryImages:', galleryImages);
   console.log('VillaDetailsContainer - villaCardImages:', villaCardImages);
