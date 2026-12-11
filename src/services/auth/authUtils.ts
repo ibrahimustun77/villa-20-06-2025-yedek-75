@@ -71,55 +71,23 @@ export const cleanupAuthState = () => {
   });
 };
 
-// Function to ensure the admin user exists in the admin_users table
+// Checks whether the signed-in user has admin rights (email listed in admin_users).
+// It only checks: RLS lets admins alone write to admin_users, so admins are added
+// from the Supabase SQL Editor (see supabase/manual/add_admin_user.sql), not from here.
 export const ensureAdminUserExists = async (email: string) => {
   try {
-    // Check if user exists in admin_users table
-    const { data: adminUsers, error } = await supabase
-      .from('admin_users')
-      .select('*')
-      .eq('email', email);
-    
-    console.log("Database response:", { adminUsers, error });
-    
+    const { data: isAdmin, error } = await supabase.rpc('is_admin_user');
+
     if (error) {
-      console.error("Error checking admin user:", error);
+      console.error("Error checking admin rights:", error);
       return false;
     }
-    
-    // If user doesn't exist, add them
-    if (!adminUsers || adminUsers.length === 0) {
-      console.log("User not found in database");
-      
-      // Get user details from auth
-      const { data: { user } } = await supabase.auth.getUser();
-      
-      if (!user) {
-        console.error("No authenticated user found");
-        return false;
-      }
-      
-      // Add the user to admin_users table
-      const { error: insertError } = await supabase
-        .from('admin_users')
-        .insert([
-          { 
-            email: user.email, 
-            username: user.email?.split('@')[0] || 'admin',
-            password_hash: 'auth-managed' // We don't store the actual password, auth handles that
-          }
-        ]);
-      
-      if (insertError) {
-        console.error("Failed to add user to admin_users table:", insertError);
-        return false;
-      }
-      
-      console.log("User added to admin_users table");
-      return true;
+
+    if (!isAdmin) {
+      console.warn(`${email} is not listed in admin_users; admin changes will be rejected`);
+      return false;
     }
-    
-    console.log("User found in database:", adminUsers[0]);
+
     return true;
   } catch (err) {
     console.error("Exception in ensureAdminUserExists:", err);

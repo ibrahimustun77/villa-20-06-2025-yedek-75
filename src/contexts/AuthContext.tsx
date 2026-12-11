@@ -1,5 +1,5 @@
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { supabase } from '../integrations/supabase/client';
 import { toast } from "sonner";
 import { Session } from '@supabase/supabase-js';
@@ -40,7 +40,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 if (success) {
                   toast.success("Giriş başarılı");
                 } else {
-                  toast.error("Admin hesabı oluşturulurken bir sorun oluştu");
+                  toast.error("Bu hesabın admin yetkisi yok. Değişiklikler kaydedilemez.");
                 }
               });
           }
@@ -75,18 +75,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, []);
 
-  const checkAuth = () => {
-    const authStatus = localStorage.getItem('adminAuth');
-    const isAuth = authStatus === 'true';
-    console.log("Checking authentication status (localStorage):", isAuth);
-    
+  // Memoized so effects that depend on it don't re-run on every provider render
+  const checkAuth = useCallback(() => {
+    const isAuth = localStorage.getItem('adminAuth') === 'true';
+
     // Only set if not already set from session
     if (!session && isAuth) {
       setIsAuthenticated(isAuth);
     }
-    
+
     return isAuth;
-  };
+  }, [session]);
 
   const login = async (email: string, password: string): Promise<boolean> => {
     try {
@@ -118,14 +117,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setSession(data.session);
         setIsAuthenticated(true);
         localStorage.setItem('adminAuth', 'true');
-        
-        // Ensure user exists in admin_users table
-        const adminUserExists = await ensureAdminUserExists(email);
-        if (!adminUserExists) {
-          console.warn("User authenticated but could not be added to admin_users table");
-          // Still return true as auth was successful
-        }
-        
+        // Admin rights are checked once in the SIGNED_IN handler of onAuthStateChange
         return true;
       } else {
         console.log("No session returned after login");
