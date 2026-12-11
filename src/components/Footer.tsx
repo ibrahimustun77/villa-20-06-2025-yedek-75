@@ -17,7 +17,7 @@ const Footer = () => {
                 <span className="gradient-text">Therma Prime</span>
               </h2>
             </Link>
-            <p className="text-gray-600 mb-6 max-w-md">Yalova Termal bölgesine çok yakın bir konumda yer alan, 44 özel villadan oluşan, doğal yapıya sahip lüks bir yaşam projesi. Therma Prime Projesi Bir <a href="https://nht.karakocinsaat.com.tr/" target="_blank" rel="noopener noreferrer" className="font-bold text-therma hover:underline">NHT KARAKOÇ İNŞAAT</a> Projesidir</p>
+            <p className="text-gray-600 mb-6 max-w-md">Yalova Termal bölgesine çok yakın bir konumda yer alan, 44 özel villadan oluşan, doğal yapıya sahip lüks bir yaşam projesi. Therma Prime Projesi Bir <a href="https://nht.karakocinsaat.com.tr/" target="_blank" rel="noopener noreferrer" className="font-bold text-therma hover:underline">NHT KARAKOÇ İNŞAAT</a> Projesidir. Proje detayları için: <a href="https://nht.karakocinsaat.com.tr/projeler/therma-prime" target="_blank" rel="noopener" className="font-bold text-therma hover:underline">NHT Karakoç İnşaat Therma Prime Proje Sayfası</a></p>
             
             {/* NHT Logo */}
             <div className="mb-6 text-center">
