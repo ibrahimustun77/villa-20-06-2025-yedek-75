@@ -8,6 +8,7 @@ import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 import { sendContactEmail } from '@/services/emailService';
 import { useContactSettings } from '@/contexts/ContactSettingsContext';
 import { sanitizeIframe } from '@/utils/security';
+import { getCleanPhoneNumber } from '@/utils/phoneUtils';
 const ContactPage = () => {
   const { contactSettings } = useContactSettings();
   const [formData, setFormData] = useState({
@@ -93,14 +94,14 @@ const ContactPage = () => {
                   <div>
                     <h4 className="font-medium mb-1">Telefon</h4>
                     <a 
-                      href={`tel:${contactSettings?.phone_number || '+905318423477'}`}
+                      href={`tel:${getCleanPhoneNumber(contactSettings?.phone_number) || '+905318423477'}`}
                       className="text-gray-600 hover:text-therma transition-colors duration-200 cursor-pointer block"
                     >
                       +90 (531) 842 34 77
                     </a>
                     {contactSettings?.phone_number_secondary && (
                       <a 
-                        href={`tel:${contactSettings.phone_number_secondary}`}
+                        href={`tel:${getCleanPhoneNumber(contactSettings.phone_number_secondary)}`}
                         className="text-gray-600 hover:text-therma transition-colors duration-200 cursor-pointer block mt-1"
                       >
                         +90 (546) 670 85 54

@@ -69,7 +69,7 @@ const VillaDetailsContainer = ({ villaData }) => {
       <div className="p-6 md:p-10">
         {/* Villa Title - Simple header without price */}
         <div className="mb-6 md:mb-10">
-          <h1 className="text-2xl md:text-4xl font-bold">{villaType?.name || 'Villa'}</h1>
+          <h2 className="text-2xl md:text-4xl font-bold">{villaType?.name || 'Villa'}</h2>
         </div>
         
         {/* Villa Details Content */}

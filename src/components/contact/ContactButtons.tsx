@@ -2,6 +2,7 @@
 import React from "react";
 import { useContactSettings } from "@/contexts/ContactSettingsContext";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { getCleanPhoneNumber, getWhatsAppNumber } from "@/utils/phoneUtils";
 
 interface ContactButtonsProps {
   className?: string;
@@ -171,7 +172,7 @@ const ContactButtons: React.FC<ContactButtonsProps> = ({
       {/* WhatsApp Button - Show on all devices */}
       {contactSettings.whatsapp_number && (
         <a
-          href={`https://wa.me/${contactSettings.whatsapp_number}`}
+          href={`https://wa.me/${getWhatsAppNumber(contactSettings.whatsapp_number)}`}
           target="_blank"
           rel="noopener noreferrer"
           className={`${buttonSizes[size]} flex items-center gap-2 bg-green-500 text-white rounded-full hover:bg-green-600 transition-colors shadow-sm`}
@@ -185,7 +186,7 @@ const ContactButtons: React.FC<ContactButtonsProps> = ({
       {/* Phone Button - Only show on mobile devices */}
       {isMobile && contactSettings.phone_number && (
         <a
-          href={`tel:${contactSettings.phone_number}`}
+          href={`tel:${getCleanPhoneNumber(contactSettings.phone_number)}`}
           className={`${buttonSizes[size]} flex items-center gap-2 bg-blue-500 text-white rounded-full hover:bg-blue-600 transition-colors shadow-sm`}
           aria-label="Telefon ile arayın"
         >

@@ -26,7 +26,7 @@ const VillaPriceSection: React.FC<VillaPriceSectionProps> = ({
     
     if (whatsappNumber) {
       const encodedMessage = encodeURIComponent(message);
-      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+      const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${encodedMessage}`;
       window.open(whatsappUrl, '_blank');
     }
   };
