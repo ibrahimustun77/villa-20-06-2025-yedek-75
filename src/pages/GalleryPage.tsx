@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import SEO from '@/components/common/SEO';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import GalleryHero from '@/components/gallery-page/GalleryHero';
 import GalleryFilter from '@/components/gallery-page/GalleryFilter';
 import GalleryGrid from '@/components/gallery-page/GalleryGrid';
@@ -131,6 +132,8 @@ const GalleryPage = () => {
           onPrev={handlePrev}
         />
       )}
+
+      <Footer />
     </div>
   );
 };
