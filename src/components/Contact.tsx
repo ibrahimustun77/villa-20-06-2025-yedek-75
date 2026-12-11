@@ -32,8 +32,9 @@ const Contact = () => {
     setIsSubmitting(true);
     
     try {
-      const response = await sendContactEmail(formData);
-      toast.success(response.message || 'Mesajınız başarıyla gönderildi. En kısa sürede size dönüş yapacağız.');
+      await sendContactEmail(formData);
+      // Fixed text: the server message claims an e-mail was sent, which is not the case yet
+      toast.success('Mesajınız alındı. En kısa sürede size dönüş yapacağız.');
       setFormData({
         name: '',
         email: '',
