@@ -56,7 +56,7 @@ const ContactPage = () => {
       />
       <Navbar />
       
-      <PageHeader pageType="contact" defaultImage="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1200" defaultTitle="Therma Prime ile Bağlantı Kurun" defaultDescription="Sorularınız için bizimle iletişime geçin, size yardımcı olmaktan memnuniyet duyarız." badge="İLETİŞİM" />
+      <PageHeader pageType="contact" defaultImage="/images/therma-prime-villa-bahce-1600.webp" defaultTitle="Therma Prime ile Bağlantı Kurun" defaultDescription="Sorularınız için bizimle iletişime geçin, size yardımcı olmaktan memnuniyet duyarız." badge="İLETİŞİM" />
       
       {/* Main Contact Section */}
       <section className="py-20 px-6 bg-gray-50">

@@ -23,7 +23,7 @@ const VillaPageHeader = () => {
   // Use the first slider image if available, otherwise fallback to default
   const heroImage = sliderImages.length > 0 
     ? sliderImages[0].image_url 
-    : "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1200";
+    : "/images/therma-prime-villa-cephe-1600.webp";
 
   const heroTitle = sliderImages.length > 0 && sliderImages[0].title
     ? sliderImages[0].title

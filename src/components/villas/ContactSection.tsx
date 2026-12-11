@@ -23,9 +23,11 @@ const ContactSection: React.FC = () => {
         <div className="hidden md:block">
           <div className="image-hover rounded-2xl overflow-hidden shadow-md">
             <img
-              src="https://images.unsplash.com/photo-1482938289607-e9573fc25ebb?w=600"
-              alt="Therma Prime Doğal Ortam"
+              src="/images/therma-prime-villa-bahce-800.webp"
+              alt="Therma Prime villa bahçesi"
               className="w-full h-[300px] object-cover"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

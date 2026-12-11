@@ -39,7 +39,7 @@ const Navbar = () => {
         {/* Logo - with reduced size on mobile */}
         <Link to="/" className="relative z-10">
           <img 
-            src="/lovable-uploads/864191c8-0799-486e-a6e2-78e1e206c82a.png" 
+            src="/images/therma-prime-logo.webp" width={400} height={220} 
             alt="Therma Prime Logo" 
             className="h-16 md:h-24 w-auto object-contain" // Reduced from h-24 md:h-28
           />
@@ -80,7 +80,7 @@ const Navbar = () => {
             <div className="h-full flex flex-col">
               <div className="px-6 py-4 flex items-center justify-between border-b">
                 <img 
-                  src="/lovable-uploads/864191c8-0799-486e-a6e2-78e1e206c82a.png" 
+                  src="/images/therma-prime-logo.webp" width={400} height={220} 
                   alt="Therma Prime Logo" 
                   className="h-16 w-auto object-contain" // Reduced from h-20
                 />

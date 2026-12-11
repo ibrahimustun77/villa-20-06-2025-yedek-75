@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import PageHeader from '../components/common/PageHeader';
 import SEO from '../components/common/SEO';
+import { Ruler, Building2 } from 'lucide-react';
 
 const AboutPage = () => {
   useEffect(() => {
@@ -40,7 +41,7 @@ const AboutPage = () => {
       />
       <Navbar />
       
-      <PageHeader pageType="about" defaultImage="https://images.unsplash.com/photo-1482938289607-e9573fc25ebb?w=1200" defaultTitle="Therma Prime Vizyonu" defaultDescription="Doğayla iç içe, termal suyun şifa dolu etkisiyle, konforlu bir yaşam sunan Therma Prime projesi hakkında detaylı bilgi." badge="Proje Hakkında" />
+      <PageHeader pageType="about" defaultImage="/images/therma-prime-proje-havadan-1600.webp" defaultTitle="Therma Prime Vizyonu" defaultDescription="Doğayla iç içe, termal suyun şifa dolu etkisiyle, konforlu bir yaşam sunan Therma Prime projesi hakkında detaylı bilgi." badge="Proje Hakkında" />
       
       {/* About Content */}
       <section className="py-20 px-6">
@@ -49,10 +50,10 @@ const AboutPage = () => {
             <div className="animate-on-scroll">
               <div className="image-hover rounded-2xl overflow-hidden shadow-xl">
                 <img 
-                  src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" 
-                  alt="Therma Prime Doğal Ortam" 
+                  src="/images/therma-prime-villa-cephe-800.webp"
+                  alt="Therma Prime villa cephesi ve peyzajı"
                   className="w-full h-[500px] object-cover"
-                  srcSet="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&q=75 400w, https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=75 800w, https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&q=75 1200w"
+                  srcSet="/images/therma-prime-villa-cephe-800.webp 800w, /images/therma-prime-villa-cephe-1600.webp 1600w"
                   sizes="(max-width: 768px) 100vw, 50vw"
                   loading="lazy"
                   decoding="async"
@@ -106,7 +107,7 @@ const AboutPage = () => {
           <div className="grid md:grid-cols-2 gap-16 items-center mb-20">
             <div className="order-1 md:order-2 animate-on-scroll">
               <div className="image-hover rounded-2xl overflow-hidden shadow-xl">
-                <img alt="Therma Prime Villa" className="w-full h-[500px] object-cover" src="/lovable-uploads/df96ec17-7ee3-4297-85bb-95c686e53bf9.jpg" />
+                <img alt="Therma Prime projesinin havadan görünümü" className="w-full h-[500px] object-cover" src="/images/therma-prime-proje-havadan-800.webp" srcSet="/images/therma-prime-proje-havadan-800.webp 800w, /images/therma-prime-proje-havadan-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw" loading="lazy" decoding="async" />
               </div>
             </div>
             
@@ -171,7 +172,7 @@ const AboutPage = () => {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div className="animate-on-scroll">
               <div className="image-hover rounded-2xl overflow-hidden shadow-xl">
-                <img alt="Therma Prime Sürdürülebilir Mimari" className="w-full h-[500px] object-cover" src="/lovable-uploads/fed7a5ee-650a-477c-ab3a-2eac1b9c0c12.jpg" />
+                <img alt="Therma Prime Sürdürülebilir Mimari" className="w-full h-[500px] object-cover" src="/images/therma-prime-villa-bahce-800.webp" srcSet="/images/therma-prime-villa-bahce-800.webp 800w, /images/therma-prime-villa-bahce-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw" loading="lazy" decoding="async" />
               </div>
             </div>
             
@@ -238,16 +239,8 @@ const AboutPage = () => {
           <div className="grid md:grid-cols-2 gap-8">
             <div className="glass-card p-8 rounded-2xl animate-on-scroll">
               <div className="flex items-center mb-6">
-                <div className="w-16 h-16 rounded-full overflow-hidden mr-4">
-                  <img 
-                    src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=200" 
-                    alt="Mimar" 
-                    className="w-full h-full object-cover"
-                    srcSet="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=100&q=75 100w, https://images.unsplash.com/photo-1472396961693-142e6e269027?w=200&q=75 200w"
-                    sizes="64px"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                <div className="w-16 h-16 rounded-full mr-4 bg-therma/10 text-therma flex items-center justify-center" aria-hidden="true">
+                  <Ruler className="w-8 h-8" />
                 </div>
                 <div>
                   
@@ -264,16 +257,8 @@ const AboutPage = () => {
             animationDelay: '200ms'
           }}>
               <div className="flex items-center mb-6">
-                <div className="w-16 h-16 rounded-full overflow-hidden mr-4">
-                  <img 
-                    src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=200" 
-                    alt="Geliştirici" 
-                    className="w-full h-full object-cover"
-                    srcSet="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=100&q=75 100w, https://images.unsplash.com/photo-1472396961693-142e6e269027?w=200&q=75 200w"
-                    sizes="64px"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                <div className="w-16 h-16 rounded-full mr-4 bg-therma/10 text-therma flex items-center justify-center" aria-hidden="true">
+                  <Building2 className="w-8 h-8" />
                 </div>
                 <div>
                   

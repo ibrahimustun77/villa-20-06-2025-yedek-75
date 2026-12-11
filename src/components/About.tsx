@@ -31,10 +31,10 @@ const About = () => {
             <div className="relative">
               <div className="image-hover rounded-2xl overflow-hidden shadow-2xl animate-on-scroll">
                 <img 
-                  src="https://images.unsplash.com/photo-1482938289607-e9573fc25ebb?w=800" 
-                  alt="Therma Prime doğa manzarası" 
+                  src="/images/therma-prime-villa-cephe-800.webp"
+                  alt="Therma Prime villa cephesi, Yalova Termal"
                   className="w-full h-[500px] object-cover"
-                  srcSet="https://images.unsplash.com/photo-1482938289607-e9573fc25ebb?w=400&q=75 400w, https://images.unsplash.com/photo-1482938289607-e9573fc25ebb?w=800&q=75 800w, https://images.unsplash.com/photo-1482938289607-e9573fc25ebb?w=1200&q=75 1200w"
+                  srcSet="/images/therma-prime-villa-cephe-800.webp 800w, /images/therma-prime-villa-cephe-1600.webp 1600w"
                   sizes="(max-width: 768px) 100vw, 50vw"
                   loading="lazy"
                   decoding="async"

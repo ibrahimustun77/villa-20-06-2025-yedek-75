@@ -42,6 +42,12 @@
     <!-- Favicon -->
     <link rel="icon" href="/lovable-uploads/d390f046-484e-404f-b901-b4a1cf9a97cc.png" type="image/png">
 
+    <!-- Fonts: preconnect + only the weights the site uses -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="preload" as="image" href="/images/therma-prime-logo.webp" type="image/webp">
+
     <!-- Structured Data (JSON-LD) for Search Engines -->
     <script type="application/ld+json">
     {
@@ -94,7 +100,7 @@
     <!-- Content Security Policy for XSS Protection -->
     <meta http-equiv="Content-Security-Policy" content="
       default-src 'self'; 
-      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdn.gpteng.co; 
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net;
       style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
       font-src 'self' https://fonts.gstatic.com; 
       img-src 'self' data: https: blob:; 
@@ -118,6 +124,7 @@
             <li><a href="/hakkinda">Hakkında</a></li>
             <li><a href="/galeri">Galeri</a></li>
             <li><a href="/iletisim">İletişim</a></li>
+            <li><a href="/kvkk">KVKK Aydınlatma Metni</a></li>
           </ul>
         </nav>
       </header>
@@ -135,8 +142,6 @@
 
     <div id="root"></div>
 
-    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

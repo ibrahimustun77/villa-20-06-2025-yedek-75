@@ -22,7 +22,7 @@ const GalleryHero: React.FC = () => {
   // Use the first slider image if available, otherwise fallback to default
   const heroImage = sliderImages.length > 0 
     ? sliderImages[0].image_url 
-    : "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200";
+    : "/images/therma-prime-proje-havadan-1600.webp";
 
   const heroTitle = sliderImages.length > 0 && sliderImages[0].title
     ? sliderImages[0].title
