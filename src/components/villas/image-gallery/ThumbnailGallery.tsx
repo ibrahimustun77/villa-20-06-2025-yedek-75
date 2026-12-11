@@ -67,6 +67,8 @@ const ThumbnailGallery: React.FC<ThumbnailGalleryProps> = ({
                 src={image} 
                 alt={`${name} thumbnail ${index + 1}`} 
                 className="w-16 h-16 md:w-20 md:h-20 object-cover rounded" 
+                loading="lazy"
+                decoding="async"
               />
             </div>
           ))}

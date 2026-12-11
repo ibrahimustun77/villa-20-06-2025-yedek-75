@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
 const GalleryHero: React.FC = () => {
-  const { data: sliderImages = [] } = useQuery({
+  const { data: sliderImages = [], isPending } = useQuery({
     queryKey: ['gallery-slider-images'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -19,8 +19,8 @@ const GalleryHero: React.FC = () => {
     }
   });
 
-  // Use the first slider image if available, otherwise fallback to default
-  const heroImage = sliderImages.length > 0 
+  // While the slider query loads show no image, so the fallback doesn't flash before the real one
+  const heroImage = isPending ? undefined : sliderImages.length > 0 
     ? sliderImages[0].image_url 
     : "/images/therma-prime-proje-havadan-1600.webp";
 
@@ -34,13 +34,15 @@ const GalleryHero: React.FC = () => {
 
   return (
     <div className="relative pt-20">
-      <div className="h-[60vh] relative overflow-hidden">
+      <div className="h-[60vh] relative overflow-hidden bg-gray-800">
         <div className="absolute inset-0 bg-black/40 z-10"></div>
-        <img
+        {heroImage && <img
           src={heroImage}
           alt="Therma Prime Galeri"
           className="absolute inset-0 h-full w-full object-cover"
-        />
+          fetchPriority="high"
+          decoding="async"
+        />}
         <div className="container-custom relative z-20 h-full flex flex-col justify-center text-white">
           <div className="max-w-3xl">
             <div className="inline-block px-3 py-1 mb-6 border border-white/30 rounded-full bg-white/10 backdrop-blur-sm animate-fade-in">

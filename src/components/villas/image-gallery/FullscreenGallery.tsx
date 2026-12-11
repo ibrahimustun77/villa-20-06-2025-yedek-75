@@ -139,6 +139,8 @@ const FullscreenGallery: React.FC<FullscreenGalleryProps> = ({
                       src={image} 
                       alt={`${name} thumbnail ${index + 1}`} 
                       className="w-16 h-12 object-cover rounded-lg" 
+                      loading="lazy"
+                      decoding="async"
                     />
                     {/* Active indicator */}
                     {index === currentIndex && (

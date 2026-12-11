@@ -31,6 +31,7 @@ const MainImage: React.FC<MainImageProps> = ({
           src={imageUrl}
           alt={name}
           className="w-full h-[350px] md:h-[500px] object-cover transition-all duration-700"
+          decoding="async"
         />
       </div>
       
