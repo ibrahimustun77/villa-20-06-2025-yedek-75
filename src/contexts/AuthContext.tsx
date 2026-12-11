@@ -7,6 +7,8 @@ import { cleanupAuthState, ensureAdminUserExists } from '../services/auth/authUt
 
 interface AuthContextType {
   isAuthenticated: boolean;
+  /** true until the stored Supabase session has been checked on page load */
+  isLoading: boolean;
   login: (username: string, password: string) => Promise<boolean>;
   logout: () => void;
   checkAuth: () => boolean;
@@ -18,6 +20,7 @@ const AuthContext = createContext<AuthContextType | null>(null);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [session, setSession] = useState<Session | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   // Check for existing session on mount
   useEffect(() => {
@@ -56,8 +59,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setSession(currentSession);
       setIsAuthenticated(!!currentSession);
       
+      setIsLoading(false);
+
       // For backward compatibility with old auth system
-      if (currentSession) {
+      if (!currentSession) {
+        // A leftover flag without a real session would show the panel while every save is rejected
+        localStorage.removeItem('adminAuth');
+      } else {
         localStorage.setItem('adminAuth', 'true');
         
         // Ensure current user exists in admin_users table
@@ -67,25 +75,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     });
     
-    // For backward compatibility, also check localStorage
-    checkAuth();
-
     return () => {
       subscription.unsubscribe();
     };
   }, []);
 
-  // Memoized so effects that depend on it don't re-run on every provider render
-  const checkAuth = useCallback(() => {
-    const isAuth = localStorage.getItem('adminAuth') === 'true';
-
-    // Only set if not already set from session
-    if (!session && isAuth) {
-      setIsAuthenticated(isAuth);
-    }
-
-    return isAuth;
-  }, [session]);
+  // Authentication comes only from a real Supabase session; the old localStorage
+  // flag is no longer trusted on its own. Memoized so dependent effects stay stable.
+  const checkAuth = useCallback(() => !!session, [session]);
 
   const login = async (email: string, password: string): Promise<boolean> => {
     try {
@@ -149,7 +146,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout, checkAuth, session }}>
+    <AuthContext.Provider value={{ isAuthenticated, isLoading, login, logout, checkAuth, session }}>
       {children}
     </AuthContext.Provider>
   );

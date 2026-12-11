@@ -8,7 +8,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useQueryClient } from '@tanstack/react-query';
 
 const AdminPage = () => {
-  const { isAuthenticated, checkAuth } = useAuth();
+  const { isAuthenticated, isLoading, checkAuth } = useAuth();
   const queryClient = useQueryClient();
   
   useEffect(() => {
@@ -39,7 +39,11 @@ const AdminPage = () => {
         </div>
         
         <div className="glass-card p-8 rounded-xl shadow-lg">
-          {isAuthenticated ? <VillaAdminPanel /> : <AdminLogin />}
+          {isLoading ? (
+            <div className="flex justify-center py-16" aria-label="Oturum kontrol ediliyor">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-therma"></div>
+            </div>
+          ) : isAuthenticated ? <VillaAdminPanel /> : <AdminLogin />}
         </div>
       </div>
       
