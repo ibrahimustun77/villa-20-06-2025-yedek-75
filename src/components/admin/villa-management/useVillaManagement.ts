@@ -70,8 +70,9 @@ export const useVillaManagement = () => {
       const success = await deleteVilla(selectedItem.id);
       if (!success) return; // Don't close dialog if deletion failed
     } else if (dialogType === 'delete-villa-type' && selectedItem) {
-      // Add villa type deletion logic here if needed
-      console.log('Villa type deletion not implemented yet');
+      const { deleteVillaType } = await import('@/services/villaTypeService');
+      const success = await deleteVillaType(selectedItem.id);
+      if (!success) return; // Keep dialog open; the service shows the error toast
     }
     
     // Invalidate queries to refetch data after form completion
