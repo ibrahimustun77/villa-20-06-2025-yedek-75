@@ -1,6 +1,7 @@
 
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { villaTypePath } from '@/utils/villaSlug';
 import { VillaType } from '@/services/types';
 import VillaFeatures from './VillaFeatures';
 import VillaPriceSection from './VillaPriceSection';
@@ -40,6 +41,7 @@ const VillaCard: React.FC<VillaCardProps> = ({
   isHomepage = true
 }) => {
   const { contactSettings } = useContactSettings();
+  const navigate = useNavigate();
   // Always use actual villa data if available (this now comes from database with proper sync)
   const bedrooms = actualVilla?.bedrooms ?? displayBedrooms;
   const bathrooms = actualVilla?.bathrooms ?? displayBathrooms;
@@ -62,13 +64,8 @@ const VillaCard: React.FC<VillaCardProps> = ({
 
   const handleDetailClick = () => {
     if (isHomepage) {
-      // Anasayfadaysa villalar sayfasına villa type ile yönlendir
-      const villaTypeId = villaType?.id;
-      if (villaTypeId) {
-        window.location.href = `/villalar?villa=${villaTypeId}`;
-      } else {
-        window.location.href = '/villalar';
-      }
+      // Anasayfadaysa villa tipinin kendi sayfasına yönlendir (/villalar/<slug>)
+      navigate(villaTypePath(villaType?.name));
     } else {
       // Villalar sayfasındaysa WhatsApp'a yönlendir
       const villaName = villaType?.name || 'Villa';

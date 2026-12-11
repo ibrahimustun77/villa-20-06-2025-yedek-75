@@ -3,7 +3,13 @@ import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
-const VillaPageHeader = () => {
+interface VillaPageHeaderProps {
+  /** Set on /villalar/:slug pages: the heading names that villa type */
+  villaTypeName?: string;
+  villaTypeDescription?: string;
+}
+
+const VillaPageHeader: React.FC<VillaPageHeaderProps> = ({ villaTypeName, villaTypeDescription }) => {
   const { data: sliderImages = [] } = useQuery({
     queryKey: ['slider-images', 'villas'],
     queryFn: async () => {
@@ -29,9 +35,10 @@ const VillaPageHeader = () => {
     ? sliderImages[0].title
     : "Therma Prime Villalar";
 
-  const heroDescription = sliderImages.length > 0 && sliderImages[0].description
+  const defaultDescription = sliderImages.length > 0 && sliderImages[0].description
     ? sliderImages[0].description
     : "Farklı ihtiyaçlara ve zevklere hitap eden, termal su kaynaklarına yakın lüks villalarımızı keşfedin.";
+  const heroDescription = villaTypeName && villaTypeDescription ? villaTypeDescription : defaultDescription;
 
   return (
     <div className="relative pt-20">
@@ -51,7 +58,11 @@ const VillaPageHeader = () => {
               <span className="text-sm font-medium">Villalar</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-6 animate-fade-in">
-              {heroTitle.includes('Therma Prime') ? (
+              {villaTypeName ? (
+                <>
+                  Therma Prime <span className="text-therma">{villaTypeName}</span>
+                </>
+              ) : heroTitle.includes('Therma Prime') ? (
                 <>
                   Therma Prime <span className="text-therma">Villalar</span>
                 </>
