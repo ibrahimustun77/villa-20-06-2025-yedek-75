@@ -10,20 +10,11 @@ export const sanitizeSVG = (svgContent: string): string => {
     return '';
   }
 
-  // Configure DOMPurify for SVG sanitization
+  // Configure DOMPurify for SVG sanitization.
+  // USE_PROFILES defines the allowed SVG tags/attributes; DOMPurify ignores
+  // ALLOWED_TAGS/ALLOWED_ATTR when it is set, so they are not passed.
   const cleanSVG = DOMPurify.sanitize(svgContent, {
     USE_PROFILES: { svg: true, svgFilters: true },
-    ALLOWED_TAGS: [
-      'svg', 'g', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon',
-      'ellipse', 'text', 'tspan', 'defs', 'linearGradient', 'radialGradient',
-      'stop', 'clipPath', 'mask', 'pattern', 'image', 'switch', 'foreignObject'
-    ],
-    ALLOWED_ATTR: [
-      'viewBox', 'xmlns', 'width', 'height', 'd', 'fill', 'stroke', 'stroke-width',
-      'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'stroke-opacity',
-      'transform', 'cx', 'cy', 'r', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'points',
-      'class', 'id', 'style', 'clip-path', 'mask', 'filter'
-    ],
     FORBID_TAGS: ['script', 'object', 'embed', 'iframe'],
     FORBID_ATTR: ['onerror', 'onload', 'onclick', 'onmouseover']
   });
