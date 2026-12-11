@@ -4,7 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
-import { useEffect, Suspense } from "react";
+import { useEffect, Suspense, lazy } from "react";
 import { AuthProvider } from "./contexts/AuthContext";
 import { ContactSettingsProvider } from "./contexts/ContactSettingsContext";
 import FixedContactButtons from "./components/contact/FixedContactButtons";
@@ -14,7 +14,8 @@ import AboutPage from "./pages/AboutPage";
 import VillasPage from "./pages/VillasPage";
 import GalleryPage from "./pages/GalleryPage";
 import ContactPage from "./pages/ContactPage";
-import AdminPage from "./pages/AdminPage";
+// Admin panel is loaded only when /admin is opened, so visitors don't download it
+const AdminPage = lazy(() => import("./pages/AdminPage"));
 import KvkkPage from "./pages/KvkkPage";
 import NotFound from "./pages/NotFound";
 

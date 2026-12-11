@@ -19,4 +19,8 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  // Strip debug logging from production builds; console.warn/error are kept
+  esbuild: mode === 'production'
+    ? { pure: ['console.log', 'console.debug', 'console.info'] }
+    : undefined,
 }));
