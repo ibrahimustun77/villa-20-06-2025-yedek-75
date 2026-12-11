@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react';
+import { resizedImage, fallbackToOriginal } from '@/utils/imageUrl';
 import {
   Carousel,
   CarouselContent,
@@ -64,7 +65,8 @@ const ThumbnailGallery: React.FC<ThumbnailGalleryProps> = ({
               onClick={() => onSelect(index)}
             >
               <img 
-                src={image} 
+                src={resizedImage(image, 160)} 
+                onError={fallbackToOriginal(image)}
                 alt={`${name} thumbnail ${index + 1}`} 
                 className="w-16 h-16 md:w-20 md:h-20 object-cover rounded" 
                 loading="lazy"

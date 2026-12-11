@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { resizedImage, resizedSrcSet, fallbackToOriginal } from '@/utils/imageUrl';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface VillaImageProps {
@@ -76,16 +77,15 @@ const VillaImage: React.FC<VillaImageProps> = ({
         onClick={handleImageClick}
       >
         <img
-          src={currentImage}
+          src={resizedImage(currentImage, 1000)}
+          srcSet={resizedSrcSet(currentImage, [600, 1000])}
+          sizes="(max-width: 768px) 100vw, 50vw"
           alt={`${name} - Image ${safeCurrentIndex + 1}`}
           className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
           loading="eager"
           fetchPriority="high"
           decoding="async"
-          onError={(e) => {
-            console.log('VillaImage - Image load error:', currentImage);
-            (e.target as HTMLImageElement).src = '/placeholder.svg';
-          }}
+          onError={fallbackToOriginal(currentImage, '/placeholder.svg')}
         />
         
         {/* Improved image indicators with better visibility */}

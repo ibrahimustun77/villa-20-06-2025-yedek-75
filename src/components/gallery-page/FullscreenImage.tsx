@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { resizedImage, fallbackToOriginal } from '@/utils/imageUrl';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import {
   Carousel,
@@ -47,7 +48,8 @@ const FullscreenImage: React.FC<FullscreenImageProps> = ({
       
       <div className="relative w-full h-[70vh] px-4" onClick={(e) => e.stopPropagation()}>
         <img
-          src={selectedImage}
+          src={resizedImage(selectedImage, 2048, 85)}
+          onError={fallbackToOriginal(selectedImage)}
           alt={images[currentImageIndex]?.alt}
           className="w-full h-full object-contain"
         />
@@ -94,9 +96,12 @@ const FullscreenImage: React.FC<FullscreenImageProps> = ({
                     }}
                   >
                     <img 
-                      src={image.url} 
+                      src={resizedImage(image.url, 200)} 
+                      onError={fallbackToOriginal(image.url)}
                       alt={image.alt} 
                       className="w-full h-16 object-cover" 
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 </CarouselItem>

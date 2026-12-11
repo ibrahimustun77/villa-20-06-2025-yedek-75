@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { resizedImage, fallbackToOriginal } from '@/utils/imageUrl';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 interface VillaDetailGalleryProps {
@@ -65,7 +66,8 @@ const VillaDetailGallery: React.FC<VillaDetailGalleryProps> = ({ images }) => {
             onClick={() => openLightbox(index)}
           >
             <img
-              src={image}
+              src={resizedImage(image, 400)}
+              onError={fallbackToOriginal(image)}
               alt={`Villa detail ${index + 1}`}
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
               loading="lazy"
@@ -110,7 +112,8 @@ const VillaDetailGallery: React.FC<VillaDetailGalleryProps> = ({ images }) => {
 
             {/* Image with click navigation */}
             <img
-              src={images[selectedImageIndex]}
+              src={resizedImage(images[selectedImageIndex], 2048, 85)}
+              onError={fallbackToOriginal(images[selectedImageIndex])}
               alt={`Villa detail ${selectedImageIndex + 1}`}
               className="max-w-full max-h-full object-contain cursor-pointer"
               onClick={handleImageAreaClick}

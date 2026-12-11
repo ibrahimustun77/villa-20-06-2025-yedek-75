@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { resizedImage, fallbackToOriginal } from '@/utils/imageUrl';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface ImageLightboxProps {
@@ -50,7 +51,8 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({
         </button>
         
         <img 
-          src={imageUrl} 
+          src={resizedImage(imageUrl, 2048, 85)} 
+          onError={fallbackToOriginal(imageUrl)}
           alt={imageAlt} 
           className="max-h-[80vh] max-w-full rounded-lg"
         />

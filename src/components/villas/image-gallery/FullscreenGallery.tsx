@@ -1,5 +1,6 @@
 
 import React, { useEffect } from 'react';
+import { resizedImage, fallbackToOriginal } from '@/utils/imageUrl';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -114,7 +115,8 @@ const FullscreenGallery: React.FC<FullscreenGalleryProps> = ({
           {/* Main image container - much bigger now */}
           <div className="relative flex items-center justify-center w-full h-[90vh]">
             <img
-              src={images[currentIndex]}
+              src={resizedImage(images[currentIndex], 2048, 85)}
+              onError={fallbackToOriginal(images[currentIndex])}
               alt={name}
               className="max-w-[95vw] max-h-[85vh] object-contain cursor-pointer"
               onClick={handleImageAreaClick}
@@ -136,7 +138,8 @@ const FullscreenGallery: React.FC<FullscreenGalleryProps> = ({
                     onClick={() => handleThumbnailClick(index)}
                   >
                     <img 
-                      src={image} 
+                      src={resizedImage(image, 128)} 
+                      onError={fallbackToOriginal(image)}
                       alt={`${name} thumbnail ${index + 1}`} 
                       className="w-16 h-12 object-cover rounded-lg" 
                       loading="lazy"

@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
+import { resizedImage, fallbackToOriginal } from '@/utils/imageUrl';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { fetchActiveSliderImages } from '@/services/sliderService';
@@ -16,9 +17,8 @@ const Hero = () => {
   });
 
   // Only use database images, no fallback to prevent flashing
-  const heroImageUrls = sliderImages.length > 0 
-    ? sliderImages.map(img => img.image_url)
-    : [];
+  const heroOriginalUrls = sliderImages.map(img => img.image_url);
+  const heroImageUrls = heroOriginalUrls.map(url => resizedImage(url, 1920));
 
   // Preload first image immediately, then others progressively
   useEffect(() => {
@@ -50,6 +50,7 @@ const Hero = () => {
           setImagesLoaded(true);
         }
       };
+      firstImg.onerror = () => setFirstImageLoaded(true); // the <img> falls back to the original
       firstImg.src = heroImageUrls[0];
     }
   }, [heroImageUrls]);
@@ -125,6 +126,7 @@ const Hero = () => {
           <div className="absolute inset-0 bg-black/30 z-10"></div>
           <img 
             src={url} 
+            onError={fallbackToOriginal(heroOriginalUrls[index])}
             alt={`Therma Prime Villa ${index + 1}`} 
             className="absolute inset-0 h-full w-full object-cover"
             loading="eager"

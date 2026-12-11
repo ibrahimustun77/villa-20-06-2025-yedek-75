@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { resizedImage, resizedSrcSet, fallbackToOriginal } from '@/utils/imageUrl';
 
 interface GalleryImage {
   id: string;
@@ -23,7 +24,10 @@ const GalleryGrid: React.FC<GalleryGridProps> = ({ images, onImageClick }) => {
         >
           <div className="image-hover rounded-2xl overflow-hidden shadow-md cursor-pointer transition-transform duration-300 hover:shadow-xl relative">
             <img
-              src={image.url}
+              src={resizedImage(image.url, 900)}
+              srcSet={resizedSrcSet(image.url, [600, 900])}
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              onError={fallbackToOriginal(image.url)}
               alt={image.alt}
               className="w-full h-[300px] object-cover"
               loading="lazy"

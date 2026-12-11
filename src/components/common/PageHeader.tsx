@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { resizedImage, resizedSrcSet, fallbackToOriginal } from '@/utils/imageUrl';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -51,7 +52,10 @@ const PageHeader: React.FC<PageHeaderProps> = ({
       <div className="h-[60vh] relative overflow-hidden bg-gray-800">
         <div className="absolute inset-0 bg-black/40 z-10"></div>
         {heroImage && <img
-          src={heroImage}
+          src={resizedImage(heroImage, 1920)}
+          srcSet={resizedSrcSet(heroImage, [800, 1280, 1920])}
+          sizes="100vw"
+          onError={fallbackToOriginal(heroImage)}
           alt={heroTitle}
           className="absolute inset-0 h-full w-full object-cover"
           fetchPriority="high"

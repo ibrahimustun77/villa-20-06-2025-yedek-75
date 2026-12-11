@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { resizedImage, resizedSrcSet, fallbackToOriginal } from '@/utils/imageUrl';
 import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 
 interface MainImageProps {
@@ -28,7 +29,10 @@ const MainImage: React.FC<MainImageProps> = ({
         onClick={onOpenFullscreen}
       >
         <img
-          src={imageUrl}
+          src={resizedImage(imageUrl, 1600)}
+          srcSet={resizedSrcSet(imageUrl, [800, 1200, 1600])}
+          sizes="(max-width: 1024px) 100vw, 60vw"
+          onError={fallbackToOriginal(imageUrl)}
           alt={name}
           className="w-full h-[350px] md:h-[500px] object-cover transition-all duration-700"
           decoding="async"
